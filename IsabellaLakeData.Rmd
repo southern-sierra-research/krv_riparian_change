@@ -203,7 +203,9 @@ lkisb.snow %>%
            y = `Snow Depth (in)`, 
            fill = Site.1st3)) +
   geom_area() +
-  labs(x = "Date", fill = "Site") +
+  labs(x = "Date", 
+       y = "Snow Depth (as Water equiv. inches)",
+       fill = "Site") +
   # scale_x_date(date_labels = "%b %d") +
   facet_wrap(~wtr_yr,  ncol=2, scales = "free_x") 
 
