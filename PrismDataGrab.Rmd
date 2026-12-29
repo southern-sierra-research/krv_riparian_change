@@ -9,6 +9,10 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+Another source of NOAA modeled weather data is openmeteo
+
+I testd code for this here:
+C:\Users\PatrickLorch\OneDrive - SSRS\Rlearning\weather_data
 
 ## PRISM weather data
 
