@@ -39,11 +39,11 @@ yearly_file_list =
                        "Southern Sierra Research Station - Documents",
                        "Projects",
                        "krv_riparian_change",
-                       "Lake_Isabella_pool_ACOE_data1995to2025partial"),
+                       "Lake_Isabella_pool_ACOE_data1995to2027partial"),
              pattern = '\\.csv', full.names = TRUE)
 
 # Not sure if it is worth finding ones that are partial and eliminating from list
-basename(yearly_file_list[31])
+basename(yearly_file_list[33])
 
 # Read them into a tibble
 lkisb = readr::read_csv(yearly_file_list, id = "file_name")
@@ -54,8 +54,9 @@ lkisb$DateTime = as.POSIXct(lkisb$`ISO 8601 Date Time`,
 lkisb$Year = year(lkisb$DateTime)
 # Change to numeric
 #  This will need to change if new imports change columns
-tonumeric = names(lkisb)[c(3, 5, 7, 9, 11, 13, 15, 17, 19, 21,
-                           23:28)]
+lapply(lkisb, class)
+(tonumeric = names(lkisb)[c(3, 5, 7, 9, 11, 13, 15, 17, 19, 21,
+                           23:28)])
 lkisb = lkisb %>% mutate_at(tonumeric, as.numeric)
 
 ```
@@ -78,7 +79,7 @@ write.csv(yearly_elevs, "yearly_elevs.csv", row.names = F)
 ```
 
 
-## Snow levels upstream of Lake Isabella
+## Snow levels on South Fork Kern River upstream of Lake Isabella
 
 Snow levels are reported as Snow Water Equivalent (SWE) in inches.
 
@@ -92,12 +93,13 @@ ggdensity and ggridges did not seem to work.
 
 ToDo:
 
-* Map of where snow monitoring stations are
+* Done: Map of where snow monitoring stations are
 
-* stacked plot with multiple years and Water Year (WY) (Oct. 1 WY - 1) to Sept. 30 WY for arbitrary years
+* Done: stacked plot with multiple years and Water Year (WY) (Oct. 1 WY - 1) to Sept. 30 WY for arbitrary years
     * https://stackoverflow.com/questions/48123049/create-day-index-based-on-water-year
 
-3. Area Under Curve estimates for each of these plots
+* Not done: Area Under Curve estimates for each of these plots
+  Not sure what this would tell us.
 
 ```{r snow}
 library(tidyverse)
@@ -182,7 +184,7 @@ snow.cols = c("PSC SWE (in; elev 9,120 ft)",
                   "UTY SWE (in; elev 11,500 ft)",
                   "WTM SWE (in; elev 9,039 ft)")
 lkisb.snow = lkisb %>%
-  filter(DateTime < "2025-04-09") %>%
+  filter(DateTime < "2026-09-30") %>%
   select(DateTime, wtr_yr, snow.cols) %>%
   pivot_longer(cols = !c(DateTime, wtr_yr), 
                names_to = "Site", 
@@ -197,7 +199,7 @@ lkisb.snow %>%
   # filter(wtr_yr %in% 1994:1999) %>%
   # filter(wtr_yr %in% 2000:2009) %>%
   # filter(wtr_yr %in% 2010:2019) %>%
-  filter(wtr_yr %in% 2020:2024) %>%
+  filter(wtr_yr %in% 2020:2026) %>%
 # lkisb.snow.wy11_12 %>%
   ggplot(aes(x = DateTime, 
            y = `Snow Depth (in)`, 
@@ -207,7 +209,7 @@ lkisb.snow %>%
        y = "Snow Depth (as Water equiv. inches)",
        fill = "Site") +
   # scale_x_date(date_labels = "%b %d") +
-  facet_wrap(~wtr_yr,  ncol=2, scales = "free_x") 
+  facet_wrap(~wtr_yr,  ncol=, scales = "free_x") 
 
 ggsave("LkIsabellaSnowDepth20_24.jpg", 
        height = 7, width = 9, units = "in")
